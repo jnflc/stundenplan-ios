@@ -1,0 +1,160 @@
+# Xcode-Projekt für XcodeGen (https://github.com/yonaskolb/XcodeGen):
+#   brew install xcodegen && cd ios && xcodegen generate
+# Das erzeugte Stundenplan.xcodeproj wird nicht eingecheckt.
+name: Stundenplan
+options:
+  bundleIdPrefix: de.privat
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: de
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    DEBUG_INFORMATION_FORMAT: dwarf
+    ENABLE_PREVIEWS: NO
+    GENERATE_INFOPLIST_FILE: NO
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  Stundenplan:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - "Settings.bundle"
+          - "Settings.bundle/**"
+          - "PrivacyInfo.xcprivacy"
+      - path: App/Settings.bundle
+        buildPhase: resources
+      - path: App/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: Engine
+      - path: Shared
+    dependencies:
+      - target: StundenplanWidget
+        embed: true
+    entitlements:
+      path: Config/App.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.de.privat.stundenplan
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.privat.stundenplan
+        PRODUCT_NAME: Stundenplan
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACCATALYST: NO
+    info:
+      path: Config/App-Info.plist
+      properties:
+        CFBundleDisplayName: Stundenplan
+        CFBundleDevelopmentRegion: de
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UIBackgroundModes:
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - de.privat.stundenplan.refresh
+        CFBundleURLTypes:
+          - CFBundleURLName: de.privat.stundenplan
+            CFBundleURLSchemes:
+              - stundenplan
+        UIApplicationShortcutItems:
+          - UIApplicationShortcutItemType: plan
+            UIApplicationShortcutItemTitle: Mein Stundenplan
+            UIApplicationShortcutItemIconSymbolName: calendar
+          - UIApplicationShortcutItemType: finder
+            UIApplicationShortcutItemTitle: Lehrer finden
+            UIApplicationShortcutItemIconSymbolName: person.2
+          - UIApplicationShortcutItemType: rooms
+            UIApplicationShortcutItemTitle: Freie Räume
+            UIApplicationShortcutItemIconSymbolName: door.left.hand.open
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSCameraUsageDescription: Zum Scannen des QR-Codes aus WebUntis bei der Anmeldung.
+        NSCalendarsWriteOnlyAccessUsageDescription: Um Stunden aus dem Stundenplan in deinen Kalender zu übernehmen.
+        NSCalendarsFullAccessUsageDescription: Um deinen Stundenplan im eigenen Kalender „Stundenplan“ aktuell zu halten (Änderungen und Entfall werden angepasst).
+        NSFaceIDUsageDescription: Um den Stundenplan mit Face ID zu schützen.
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+
+  StundenplanWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+        excludes:
+          - "PrivacyInfo.xcprivacy"
+      - path: Widget/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: Shared
+    entitlements:
+      path: Config/Widget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.de.privat.stundenplan
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.privat.stundenplan.widget
+        PRODUCT_NAME: StundenplanWidget
+        SKIP_INSTALL: YES
+    info:
+      path: Config/Widget-Info.plist
+      properties:
+        CFBundleDisplayName: Stundenplan
+        CFBundleDevelopmentRegion: de
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  StundenplanUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: Stundenplan
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.privat.stundenplan.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Stundenplan
+
+schemes:
+  Stundenplan:
+    build:
+      targets:
+        Stundenplan: all
+        StundenplanUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - StundenplanUITests
+    run:
+      config: Debug
+    archive:
+      config: Release

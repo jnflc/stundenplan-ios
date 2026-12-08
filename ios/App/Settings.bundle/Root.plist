@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PreferenceSpecifiers</key>
+	<array>
+		<dict>
+			<key>FooterText</key>
+			<string>Hält deine Stunden der nächsten zwei Wochen im Kalender aktuell, auch im Hintergrund. Entfall verschwindet, Vertretungen und Raumänderungen werden übernommen. Den Zielkalender wählst du in der App unter Einstellungen → Kalender.</string>
+			<key>Title</key>
+			<string>Kalender</string>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+		</dict>
+		<dict>
+			<key>DefaultValue</key>
+			<false/>
+			<key>Key</key>
+			<string>sys.calendarSync</string>
+			<key>Title</key>
+			<string>Mit iOS-Kalender abgleichen</string>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+		</dict>
+		<dict>
+			<key>FooterText</key>
+			<string>Meldet Änderungen in deinem Stundenplan und wenn eine Lehrkraft zur Zeit eines Terminwunschs plötzlich Unterricht hat. „Stühle hochstellen“ erinnert 5 Minuten vor Ende deiner Stunde, wenn im Raum heute kein Unterricht mehr folgt. iOS entscheidet, wann die App im Hintergrund nachsieht.</string>
+			<key>Title</key>
+			<string>Mitteilungen</string>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+		</dict>
+		<dict>
+			<key>DefaultValue</key>
+			<false/>
+			<key>Key</key>
+			<string>sys.notifications</string>
+			<key>Title</key>
+			<string>Entfall und Vertretung</string>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+		</dict>
+		<dict>
+			<key>DefaultValue</key>
+			<true/>
+			<key>Key</key>
+			<string>sys.wishNotifications</string>
+			<key>Title</key>
+			<string>Terminwünsche</string>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+		</dict>
+		<dict>
+			<key>DefaultValue</key>
+			<false/>
+			<key>Key</key>
+			<string>sys.chairsReminder</string>
+			<key>Title</key>
+			<string>Stühle hochstellen</string>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+		</dict>
+		<dict>
+			<key>FooterText</key>
+			<string>Beim Öffnen wird nach Face ID bzw. dem Gerätecode gefragt. Im App-Umschalter ist der Inhalt verdeckt.</string>
+			<key>Title</key>
+			<string>Sicherheit</string>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+		</dict>
+		<dict>
+			<key>DefaultValue</key>
+			<false/>
+			<key>Key</key>
+			<string>sys.appLock</string>
+			<key>Title</key>
+			<string>Mit Face ID oder Code schützen</string>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+		</dict>
+		<dict>
+			<key>FooterText</key>
+			<string>Dieselbe Auswahl wie im Menü „Ansicht“ des Stundenplans.</string>
+			<key>Title</key>
+			<string>Stundenplan</string>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+		</dict>
+		<dict>
+			<key>DefaultValue</key>
+			<string>day</string>
+			<key>Key</key>
+			<string>planMode</string>
+			<key>Title</key>
+			<string>Ansicht</string>
+			<key>Titles</key>
+			<array>
+				<string>Liste – Tag</string>
+				<string>Liste – Woche</string>
+				<string>Kalender – Tag</string>
+				<string>Kalender – Woche</string>
+			</array>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Values</key>
+			<array>
+				<string>day</string>
+				<string>week</string>
+				<string>dayGrid</string>
+				<string>weekGrid</string>
+			</array>
+		</dict>
+		<dict>
+			<key>FooterText</key>
+			<string>Änderungen hier werden beim nächsten Öffnen der App übernommen. Konten, Passwort, Widgets und Website-Daten findest du im Tab „Einstellungen“ der App.</string>
+			<key>Title</key>
+			<string>Info</string>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+		</dict>
+		<dict>
+			<key>DefaultValue</key>
+			<string>–</string>
+			<key>Key</key>
+			<string>sys.version</string>
+			<key>Title</key>
+			<string>Version</string>
+			<key>Type</key>
+			<string>PSTitleValueSpecifier</string>
+		</dict>
+	</array>
+</dict>
+</plist>

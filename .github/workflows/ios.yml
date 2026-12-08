@@ -1,0 +1,210 @@
+# Baut die iOS-App ohne Signatur. Die .ipa signiert SideStore/AltStore beim Installieren mit der
+# eigenen (kostenlosen) Apple-ID. Ergebnis: Artefakt "Stundenplan-ipa", Vorab-Release "ios-latest"
+# (Push nach main) bzw. Release zur Version (Tag "v1.0" usw.).
+name: iOS-App
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths:
+      - "ios/**"
+      - "mock/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Logik der App (ios/Engine) als Swift-Paket unter Linux gegen den Demo-Server (mock/) testen
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Swift-Version
+        run: swift --version
+
+      - name: Engine testen
+        working-directory: ios
+        run: swift test
+
+  build:
+    needs: test
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGen
+        run: brew install xcodegen
+
+      - name: Xcode-Projekt erzeugen
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Neuestes Xcode wählen
+        run: |
+          ls -d /Applications/Xcode*.app
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc" | sort -V | tail -1)
+          echo "Verwende $XCODE"
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: App bauen (ohne Signatur)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Stundenplan.xcodeproj \
+            -scheme Stundenplan \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            2>&1 | tee build.log | grep -E "error:|warning: .*(deprecated|unavailable)|\*\* BUILD" || true
+          grep -q "\*\* BUILD SUCCEEDED \*\*" build.log || { echo "---- Fehler ----"; grep -E "error:" build.log | sort -u | head -80; exit 1; }
+
+      - name: IPA packen
+        run: |
+          APP=ios/build/Build/Products/Release-iphoneos/Stundenplan.app
+          test -d "$APP/PlugIns/StundenplanWidget.appex"
+          # Ad-hoc-Signatur nur, damit die Berechtigungen (App Group) in der IPA stehen –
+          # SideStore/AltStore signiert beim Installieren neu.
+          codesign --force --sign - --entitlements ios/Config/Widget.entitlements "$APP/PlugIns/StundenplanWidget.appex"
+          codesign --force --sign - --entitlements ios/Config/App.entitlements "$APP"
+          echo "--- Berechtigungen App:"
+          codesign -d --entitlements :- "$APP" 2>/dev/null | tee ent-app.xml
+          echo "--- Berechtigungen Widget:"
+          codesign -d --entitlements :- "$APP/PlugIns/StundenplanWidget.appex" 2>/dev/null | tee ent-widget.xml
+          grep -q "group.de.privat.stundenplan" ent-app.xml || { echo "::error::App Group fehlt in der App"; exit 1; }
+          grep -q "group.de.privat.stundenplan" ent-widget.xml || { echo "::error::App Group fehlt im Widget"; exit 1; }
+          test -f "$APP/Settings.bundle/Root.plist" || { echo "::error::Settings.bundle fehlt in der App"; exit 1; }
+          echo "--- App-Icons:"; plutil -p "$APP/Info.plist" | grep -A6 CFBundleIcons | head -12
+          for v in AppIcon60x60@2x.png Assets.car; do ls "$APP" | grep -q "$v" || echo "::warning::$v fehlt"; done
+          echo "--- App-Intents-Metadaten:"
+          ls -la "$APP/Metadata.appintents" || echo "::warning::Keine App-Intents-Metadaten"
+          echo "--- Info.plist (Auszug):"
+          plutil -p "$APP/Info.plist" | grep -E "CFBundle(Identifier|DisplayName|ShortVersion)|BGTask|UIBackgroundModes|ShortcutItemType|NSExtension|URLSchemes" -A1 | head -40
+          mkdir -p ipa/Payload
+          cp -R "$APP" ipa/Payload/
+          (cd ipa && zip -qry ../Stundenplan.ipa Payload)
+          ls -la Stundenplan.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Stundenplan-ipa
+          path: Stundenplan.ipa
+          retention-days: 30
+
+      - name: Vorab-Release „ios-latest“ aktualisieren
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete ios-latest --yes --cleanup-tag || true
+          gh release create ios-latest Stundenplan.ipa \
+            --prerelease \
+            --target "${{ github.sha }}" \
+            --title "iOS-App (neuester Build)" \
+            --notes "Automatisch gebaut aus ${GITHUB_SHA::7}. Installation mit SideStore: siehe ios/README.md."
+
+      - name: Release zur Version
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release delete "$GITHUB_REF_NAME" --yes || true
+          gh release create "$GITHUB_REF_NAME" Stundenplan.ipa \
+            --latest \
+            --verify-tag \
+            --title "Stundenplan $VERSION" \
+            --notes "Unsignierte App zum Installieren mit SideStore oder AltStore – Anleitung in ios/README.md."
+
+  # Oberflächen-Test im Simulator gegen den Demo-Server; Bildschirmfotos landen im Zweig
+  # „ci-screenshots“ (nur zur Kontrolle, blockiert den Build nicht)
+  screenshots:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Demo-Server starten
+        run: |
+          (cd mock && MOCK_PORT=4100 nohup node mock-untis.js > ../mock.log 2>&1 &)
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:4100/ && break; sleep 1; done
+
+      - name: Xcode-Projekt erzeugen
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+
+      - name: Neuestes Xcode wählen
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -viE "beta|rc" | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+
+      - name: Oberflächen-Test im Simulator
+        id: uitest
+        continue-on-error: true
+        working-directory: ios
+        run: |
+          set -o pipefail
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          d = json.load(sys.stdin)["devices"]
+          c = [x for k, v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone") and "Pro" in x["name"] and "Max" not in x["name"]]
+          c = c or [x for k, v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          print(c[-1]["udid"])')
+          echo "Simulator: $UDID"
+          xcrun simctl boot "$UDID" || true
+          mkdir -p ../shots
+          env TEST_RUNNER_SHOT_DIR="$PWD/../shots" TEST_RUNNER_UITEST_SERVER="http://127.0.0.1:4100" \
+          xcodebuild test \
+            -project Stundenplan.xcodeproj \
+            -scheme Stundenplan \
+            -destination "id=$UDID" \
+            -derivedDataPath build-ui \
+            -resultBundlePath ../shots/result.xcresult \
+            2>&1 | tee ../shots/test.log | grep -E "error:|Test Case|\*\* TEST|XCTAssert|failed" || true
+          grep -q "\*\* TEST SUCCEEDED \*\*" ../shots/test.log
+
+      - name: Bildschirmfotos in Zweig „ci-screenshots“
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp mock.log shots/ 2>/dev/null || true
+          if [ -d shots/result.xcresult ] && ! ls shots/*.png >/dev/null 2>&1; then
+            xcrun xcresulttool export attachments --path shots/result.xcresult --output-path shots/attachments || true
+          fi
+          rm -rf shots/result.xcresult
+          tail -200 shots/test.log > shots/test-tail.log 2>/dev/null || true
+          rm -f shots/test.log
+          echo "${GITHUB_SHA} – Test: ${{ steps.uitest.outcome }}" > shots/README.txt
+          cd shots
+          git init -q
+          git checkout -q -b ci-screenshots
+          git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "Bildschirmfotos ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-screenshots

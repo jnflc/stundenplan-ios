@@ -1,0 +1,6 @@
+Stundenplan.xcodeproj/
+build/
+Config/*-Info.plist
+*.ipa
+.build/
+Package.resolved

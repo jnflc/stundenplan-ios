@@ -1,0 +1,13 @@
+{
+  "name": "stundenplan-mock",
+  "private": true,
+  "description": "Demo-Server mit erfundenen Daten für Tests und Bildschirmfotos der App",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node mock-untis.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
