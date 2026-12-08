@@ -12,7 +12,7 @@ Siri und Spotlight.
 * `mock/` – Demo-Server mit erfundenen Daten (Node.js, ohne Abhängigkeiten) für Tests und
   Bildschirmfotos: `node mock/mock-untis.js`.
 * `.github/workflows/ios.yml` – testet die Logik, baut bei jedem Push eine unsignierte
-  `Stundenplan.ipa` (Vorab-Release „ios-latest“, bei Tags `v*` das Release zur Version) und macht Bildschirmfotos im Simulator gegen den
+  `Stundenplan.ipa` (Vorab-Release „ios-latest“, bei neuer Versionsnummer das Release zur Version) und macht Bildschirmfotos im Simulator gegen den
   Demo-Server.
 
 ```bash

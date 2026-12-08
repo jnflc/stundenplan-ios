@@ -114,9 +114,8 @@ Actions (`.github/workflows/ios.yml`) die Engine unter Linux und baut die App oh
 * als Artefakt **Stundenplan-ipa** am jeweiligen Workflow-Lauf und
 * als Vorab-Release **ios-latest** (Datei `Stundenplan.ipa`).
 
-Für eine neue Version `MARKETING_VERSION` in `project.yml` erhöhen und ein Tag pushen
-(`git tag v1.1 && git push origin v1.1`). Die CI legt dann das Release „Stundenplan 1.1“ mit
-`Stundenplan.ipa` an.
+Für eine neue Version `MARKETING_VERSION` in `project.yml` erhöhen (z. B. auf `1.1`) und nach `main`
+pushen. Die CI legt dann das Release „Stundenplan 1.1“ (Tag `v1.1`) mit `Stundenplan.ipa` an.
 
 Manuell starten: Actions → „iOS-App“ → „Run workflow“.
 
