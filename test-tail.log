@@ -1,0 +1,200 @@
+    t =    18.05s     Check for interrupting elements affecting ScrollView
+    t =    18.13s     Synthesize event
+    t =    18.19s         Pinching with rect {{50, 196.33333333333334}, {302, 594.66666666666663}}
+    t =    18.81s     Wait for de.privat.stundenplan to idle
+    t =    19.95s Added attachment named '12-weekGrid-verkleinert'
+    t =    19.96s Terminate de.privat.stundenplan:6676
+    t =    21.00s Open de.privat.stundenplan
+    t =    21.00s     Launch de.privat.stundenplan
+    t =    21.29s         Setting up automation session
+    t =    22.22s         Wait for de.privat.stundenplan to idle
+    t =    23.45s Waiting 1.0s for Alert (First Match) to exist
+    t =    24.46s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    24.46s         Checking existence of `Alert (First Match)`
+    t =    24.51s         Capturing element debug description
+    t =    24.51s     Checking existence of `Alert (First Match)`
+    t =    24.59s Collecting debug information to assist test failure triage
+    t =    24.59s     Requesting snapshot of accessibility hierarchy for app with pid 1507
+    t =    30.65s Waiting 1.0s for Alert (First Match) to exist
+    t =    31.65s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    31.65s         Checking existence of `Alert (First Match)`
+    t =    31.74s         Capturing element debug description
+    t =    31.74s     Checking existence of `Alert (First Match)`
+    t =    31.82s Collecting debug information to assist test failure triage
+    t =    31.83s     Requesting snapshot of accessibility hierarchy for app with pid 1507
+    t =    31.99s Added attachment named '10-dayGrid'
+    t =    31.99s Checking existence of `ScrollView (First Match)`
+    t =    32.11s Pinch with scale 1.8, velocity 1.5 in ScrollView (First Match)
+    t =    32.11s     Wait for de.privat.stundenplan to idle
+    t =    32.12s     Find the ScrollView (First Match)
+    t =    32.23s     Check for interrupting elements affecting ScrollView
+    t =    32.28s     Synthesize event
+    t =    32.33s         Pinching with rect {{50, 196.33333333333334}, {302, 594.66666666666663}}
+    t =    33.87s     Wait for de.privat.stundenplan to idle
+    t =    35.00s Added attachment named '11-dayGrid-gezoomt'
+    t =    35.00s Pinch with scale 0.4, velocity -1.5 in ScrollView at {{0.0, 196.3}, {402.0, 594.7}}
+    t =    35.00s     Wait for de.privat.stundenplan to idle
+    t =    35.00s     Find the ScrollView at {{0.0, 196.3}, {402.0, 594.7}}
+    t =    35.10s     Check for interrupting elements affecting ScrollView
+    t =    35.15s     Synthesize event
+    t =    35.22s         Pinching with rect {{50, 196.33333333333334}, {302, 594.66666666666663}}
+    t =    35.84s     Wait for de.privat.stundenplan to idle
+    t =    36.95s Added attachment named '12-dayGrid-verkleinert'
+    t =    36.95s Terminate de.privat.stundenplan:7355
+    t =    37.99s Tear Down
+Test Case '-[StundenplanUITests.ScreenshotTests testCalendarGridZoom]' passed (38.076 seconds).
+Test Case '-[StundenplanUITests.ScreenshotTests testSchoolLinksAndBrowser]' started.
+    t =     0.00s Start Test at 2026-12-08 21:15:13.724
+    t =     0.04s Set Up
+    t =     0.04s Open de.privat.stundenplan
+    t =     0.04s     Launch de.privat.stundenplan
+    t =     0.31s         Setting up automation session
+    t =     1.32s         Wait for de.privat.stundenplan to idle
+    t =     2.55s Checking existence of `"Schule" Button`
+    t =     2.93s Wait for de.privat.stundenplan to become Running Foreground
+    t =     2.93s Waiting 1.0s for Alert (First Match) to exist
+    t =     3.94s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =     3.94s         Checking existence of `Alert (First Match)`
+    t =     4.03s         Capturing element debug description
+    t =     4.03s     Checking existence of `Alert (First Match)`
+    t =     4.13s Collecting debug information to assist test failure triage
+    t =     4.13s     Requesting snapshot of accessibility hierarchy for app with pid 1507
+    t =     4.19s Waiting 30.0s for "Schule" Button to exist
+    t =     5.21s     Checking `Expect predicate `existsNoRetry == 1` for object "Schule" Button`
+    t =     5.21s         Checking existence of `"Schule" Button`
+    t =     8.26s Waiting 1.0s for Alert (First Match) to exist
+    t =     9.27s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =     9.27s         Checking existence of `Alert (First Match)`
+    t =     9.34s         Capturing element debug description
+    t =     9.34s     Checking existence of `Alert (First Match)`
+    t =     9.43s Collecting debug information to assist test failure triage
+    t =     9.43s     Requesting snapshot of accessibility hierarchy for app with pid 1507
+    t =     9.62s Added attachment named '01-stundenplan'
+    t =     9.62s Checking existence of `"Schule" Button`
+    t =     9.73s Tap "Schule" Button
+    t =     9.73s     Wait for de.privat.stundenplan to idle
+    t =     9.74s     Find the "Schule" Button
+    t =     9.80s     Check for interrupting elements affecting "building.columns" Button
+    t =     9.85s     Synthesize event
+    t =    10.15s     Wait for de.privat.stundenplan to idle
+    t =    11.89s Waiting 30.0s for "Anstehende Arbeiten" StaticText to exist
+    t =    12.90s     Checking `Expect predicate `existsNoRetry == 1` for object "Anstehende Arbeiten" StaticText`
+    t =    12.91s         Checking existence of `"Anstehende Arbeiten" StaticText`
+    t =    12.98s Checking existence of `Button (First Match)`
+    t =    13.11s Swipe up Target Application 'de.privat.stundenplan'
+    t =    13.11s     Wait for de.privat.stundenplan to idle
+    t =    13.12s     Find the Target Application 'de.privat.stundenplan'
+    t =    13.17s     Check for interrupting elements affecting "Stundenplan" Application
+    t =    13.21s     Synthesize event
+    t =    13.70s     Wait for de.privat.stundenplan to idle
+    t =    16.07s Checking existence of `Button (First Match)`
+    t =    16.26s Find the Button (First Match)
+    t =    16.42s Waiting 10.0s for "Klassengeld, Klassenkasse" Button to exist
+    t =    17.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Klassengeld, Klassenkasse" Button`
+    t =    17.42s         Checking existence of `"Klassengeld, Klassenkasse" Button`
+    t =    18.73s Added attachment named '02-schule'
+    t =    18.73s Tap "Klassengeld, Klassenkasse" Button
+    t =    18.73s     Wait for de.privat.stundenplan to idle
+    t =    18.74s     Find the "Klassengeld, Klassenkasse" Button
+    t =    18.91s     Check for interrupting elements affecting "Klassengeld, Klassenkasse" Button
+    t =    18.98s     Synthesize event
+    t =    19.28s     Wait for de.privat.stundenplan to idle
+    t =    20.12s Added attachment named '03-nach-tippen'
+    t =    20.12s Waiting 20.0s for "browser-leading" Button to exist
+    t =    21.16s     Checking `Expect predicate `existsNoRetry == 1` for object "browser-leading" Button`
+    t =    21.16s         Checking existence of `"browser-leading" Button`
+    t =    25.37s Added attachment named '04-browser'
+    t =    25.38s Waiting 5.0s for "Externer Link" Link to exist
+    t =    26.38s     Checking `Expect predicate `existsNoRetry == 1` for object "Externer Link" Link`
+    t =    26.38s         Checking existence of `"Externer Link" Link`
+    t =    27.00s Tap "Externer Link" Link
+    t =    27.00s     Wait for de.privat.stundenplan to idle
+    t =    27.00s     Find the "Externer Link" Link
+    t =    27.29s     Check for interrupting elements affecting "Externer Link" Link
+    t =    27.38s     Synthesize event
+    t =    27.69s     Wait for de.privat.stundenplan to idle
+    t =    31.96s Added attachment named '05-browser-extern'
+    t =    31.96s Tap "browser-leading" Button
+    t =    31.96s     Wait for de.privat.stundenplan to idle
+    t =    31.97s     Find the "browser-leading" Button
+    t =    31.99s     Check for interrupting elements affecting "browser-leading" Button
+    t =    32.17s     Synthesize event
+    t =    32.46s     Wait for de.privat.stundenplan to idle
+    t =    35.27s Press WebView (First Match)[0.50, 0.70] for 0.1 seconds, then drag to WebView (First Match)[0.50, 0.45] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    35.27s     Wait for de.privat.stundenplan to idle
+    t =    35.28s     Find the WebView (First Match)
+    t =    35.29s     Check for interrupting elements affecting WebView
+    t =    35.38s     Synthesize event
+    t =    35.39s         Find the WebView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =    35.41s         Find the WebView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =    35.44s         Find the WebView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =    35.46s         Find the WebView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =    35.49s         Find the WebView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =    36.25s     Wait for de.privat.stundenplan to idle
+    t =    37.93s Added attachment named '05a-leiste-kompakt'
+    t =    37.93s Checking existence of `"browser-compact" Button`
+    t =    37.97s Tap "browser-compact" Button
+    t =    37.97s     Wait for de.privat.stundenplan to idle
+    t =    37.97s     Find the "browser-compact" Button
+    t =    37.98s     Check for interrupting elements affecting "browser-compact" Button
+    t =    38.06s     Synthesize event
+    t =    38.35s     Wait for de.privat.stundenplan to idle
+    t =    40.00s Tap "browser-more" Button
+    t =    40.00s     Wait for de.privat.stundenplan to idle
+    t =    40.01s     Find the "browser-more" Button
+    t =    40.03s     Check for interrupting elements affecting "browser-more" Button
+    t =    40.11s     Synthesize event
+    t =    40.40s     Wait for de.privat.stundenplan to idle
+    t =    42.79s Added attachment named '05b-menue'
+    t =    42.79s Waiting 2.0s for "Schließen" Button to exist
+    t =    43.81s     Checking `Expect predicate `existsNoRetry == 1` for object "Schließen" Button`
+    t =    43.81s         Checking existence of `"Schließen" Button`
+    t =    43.86s Tap "Schließen" Button
+    t =    43.86s     Wait for de.privat.stundenplan to idle
+    t =    43.86s     Find the "Schließen" Button
+    t =    43.90s     Check for interrupting elements affecting "browser-close" Button
+    t =    43.98s     Synthesize event
+    t =    44.31s     Wait for de.privat.stundenplan to idle
+    t =    47.62s Added attachment named '06-zurueck'
+    t =    47.62s Tap "Klassengeld, Klassenkasse" Button
+    t =    47.62s     Wait for de.privat.stundenplan to idle
+    t =    47.62s     Find the "Klassengeld, Klassenkasse" Button
+    t =    47.77s     Check for interrupting elements affecting "Klassengeld, Klassenkasse" Button
+    t =    47.82s     Synthesize event
+    t =    48.11s     Wait for de.privat.stundenplan to idle
+    t =    48.50s Waiting 20.0s for "browser-leading" Button to exist
+    t =    49.51s     Checking `Expect predicate `existsNoRetry == 1` for object "browser-leading" Button`
+    t =    49.51s         Checking existence of `"browser-leading" Button`
+    t =    52.67s Added attachment named '07-browser-erneut'
+    t =    52.67s Tap "browser-leading" Button
+    t =    52.67s     Wait for de.privat.stundenplan to idle
+    t =    52.67s     Find the "browser-leading" Button
+    t =    52.69s     Check for interrupting elements affecting "browser-leading" Button
+    t =    52.77s     Synthesize event
+    t =    53.07s     Wait for de.privat.stundenplan to idle
+    t =    54.88s Checking existence of `"Einstellungen" Button`
+    t =    54.95s Tap "Einstellungen" Button
+    t =    54.95s     Wait for de.privat.stundenplan to idle
+    t =    54.95s     Find the "Einstellungen" Button
+    t =    55.01s     Check for interrupting elements affecting "gear" Button
+    t =    55.06s     Synthesize event
+    t =    55.36s     Wait for de.privat.stundenplan to idle
+    t =    59.50s Added attachment named '08-einstellungen'
+    t =    59.50s Tear Down
+Test Case '-[StundenplanUITests.ScreenshotTests testSchoolLinksAndBrowser]' passed (59.755 seconds).
+Test Suite 'ScreenshotTests' passed at 2026-12-08 21:16:13.479.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 97.831 (97.833) seconds
+Test Suite 'StundenplanUITests.xctest' passed at 2026-12-08 21:16:13.480.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 97.831 (97.834) seconds
+Test Suite 'All tests' passed at 2026-12-08 21:16:13.480.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 97.831 (97.835) seconds
+2026-12-08 21:16:13.889 xcodebuild[1503:7741] [MT] IDETestOperationsObserverDebug: 112.472 elapsed -- Testing started completed.
+2026-12-08 21:16:13.890 xcodebuild[1503:7741] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-08 21:16:13.890 xcodebuild[1503:7741] [MT] IDETestOperationsObserverDebug: 112.472 sec, +112.472 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/stundenplan-ios/stundenplan-ios/shots/result.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
