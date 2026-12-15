@@ -53,7 +53,7 @@ const range = (start, end) => {
   return out;
 };
 // Viele Schulen liefern über REST bei Lehrkräften nur den Nachnamen (Option surnamesOnly)
-const style = { surnamesOnly: false };
+const style = { surnamesOnly: false, teacherPlanWithoutClasses: false };
 const ref = (o, type) => ({
   id: o.id,
   shortName: o.name,
@@ -124,7 +124,8 @@ function gridEntry(l, viewType, viewId, { hideTeachers = false, hideClasses = fa
   // Wie in der App: Positionen je nach Sicht unterschiedlich belegt
   const cls = { current: entryRes(l.klasse, 'CLASS') };
   const subj = { current: entryRes(l.subject, 'SUBJECT') };
-  const positions = viewType === 'TEACHER' ? [[cls], [subj], [roomPos]] : viewType === 'ROOM' ? [[cls], [subj], [teacherPos]]
+  // Option teacherPlanWithoutClasses: Lehrerpläne ohne Klassen (wie an manchen Schulen)
+  const positions = viewType === 'TEACHER' ? (style.teacherPlanWithoutClasses ? [[subj], [roomPos]] : [[cls], [subj], [roomPos]]) : viewType === 'ROOM' ? [[cls], [subj], [teacherPos]]
     : hideTeachers ? (hideClasses ? [[subj], [roomPos]] : [[subj], [roomPos], [cls]]) : [[subj], [teacherPos], [roomPos], [cls]];
   const e = {
     ids: [l.id], duration: { start: `${l.date}T${l.start}`, end: `${l.date}T${l.end}` }, type: 'NORMAL_TEACHING_PERIOD',
@@ -189,8 +190,9 @@ function toPeriod(l) {
 
 // ------------------------------------------------------------------ Server
 
-export function createMock({ log = false, singleResource = false, throttle = false, strictSingle = false, blockSubjects = false, surnamesOnly = false } = {}) {
+export function createMock({ log = false, singleResource = false, throttle = false, strictSingle = false, blockSubjects = false, surnamesOnly = false, teacherPlanWithoutClasses = false } = {}) {
   style.surnamesOnly = surnamesOnly;
+  style.teacherPlanWithoutClasses = teacherPlanWithoutClasses;
   const tokens = new Map(); // jwt → user
   const registrations = new Map(); // `${periodId}` → { user, start, end }
   const calls = [];

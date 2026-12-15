@@ -425,6 +425,8 @@ final class UntisService {
             try? await nameRefs(r.days.flatMap(\.lessons))
             if q.type == "STUDENT" || q.type == "CLASS" {
                 try? await teachersFromClasses(r, q)
+            } else if q.type == "TEACHER" {
+                try? await classesFromIndex(r, q)
             }
         }
         return r
@@ -807,6 +809,46 @@ final class UntisService {
         for (i, r) in again.enumerated() where !r.isOK { failedIds.insert(missing[i]) }
         if !missing.isEmpty, byId.isEmpty, again.allSatisfy({ !$0.isOK }), let e = again.first?.error { throw e }
         return (byId, failedIds)
+    }
+
+    /// Lehrerpläne nennen an manchen Schulen keine Klassen. Fehlen sie, kommen sie aus den Klassenplänen:
+    /// gleiche Zeit und gleiche Lehrkraft, bei mehreren Treffern bevorzugt mit gleichem Fach bzw. Raum.
+    func classesFromIndex(_ result: TimetableResult, _ q: Query) async throws {
+        func live(_ refs: [Res]) -> [Res] { refs.filter { !$0.isRemoved } }
+        func needs(_ l: RawLesson) -> Bool {
+            live(l.classes).isEmpty && l.type != "BREAK_SUPERVISION" && (!l.subjects.isEmpty || !l.rooms.isEmpty)
+        }
+        let missing = result.days.flatMap(\.lessons).filter(needs)
+        if missing.isEmpty { return }
+        let me = try await findInCatalog("TEACHER", q.id, q.short)
+        let myId = me?.id ?? q.id, myShort = (me?.short ?? q.short ?? "").lowercased()
+        // auch als ersetzte Lehrkraft (Vertretung): die Stunde steht dann als Entfall im eigenen Plan
+        func isMe(_ r: Res) -> Bool { (myId != nil && r.id == myId) || (!myShort.isEmpty && r.short.lowercased() == myShort) }
+        let index = try await classIndex(result.days.first?.date ?? q.start, result.days.last?.date ?? q.end)
+        var byTime: [String: [RawLesson]] = [:]
+        for c in index.lessons where !live(c.classes).isEmpty { byTime["\(c.date) \(c.start)", default: []].append(c) }
+        func shorts(_ refs: [Res]) -> Set<String> { Set(live(refs).map { $0.short.lowercased() }.filter { !$0.isEmpty }) }
+        for l in missing {
+            // Stunden der Lehrkraft (auch vertretene), notfalls nur über Fach/Raum zur selben Zeit
+            let same = byTime["\(l.date) \(l.start)"] ?? []
+            var hits = same.filter { $0.teachers.contains(where: isMe) }
+            if hits.count > 1 {
+                let subjects = shorts(l.subjects), rooms = shorts(l.rooms)
+                let better = hits.filter { !shorts($0.subjects).isDisjoint(with: subjects) || !shorts($0.rooms).isDisjoint(with: rooms) }
+                if !better.isEmpty { hits = better }
+            }
+            for h in hits {
+                for c in live(h.classes) where !l.classes.contains(where: { ($0.id != nil && $0.id == c.id) || $0.short.lowercased() == c.short.lowercased() }) {
+                    l.classes.append(c.copy())
+                }
+            }
+            // Jahrgangsstufe („10“) neben der Klasse („10a“) weglassen: der Stufenplan enthält die Klassenstunden mit
+            let names = l.classes.map { $0.short.lowercased() }
+            l.classes.removeAll { c in
+                let n = c.short.lowercased()
+                return n.range(of: "^\\d{1,2}$", options: .regularExpression) != nil && names.contains { $0 != n && $0.hasPrefix(n) }
+            }
+        }
     }
 
     /// Alle sichtbaren Klassen-, Fach- und Raumpläne eines Zeitraums, zusammengeführt (Grundlage für

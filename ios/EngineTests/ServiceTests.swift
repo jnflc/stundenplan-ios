@@ -237,3 +237,25 @@ final class ServiceTests: XCTestCase {
         XCTAssertTrue(teachers.allSatisfy { $0.long.contains(" ") }, Set(teachers.map(\.long)).joined(separator: ", "))
     }
 }
+
+final class TeacherClassesTests: XCTestCase {
+    /// Lehrerplan ohne Klassen (wie an manchen Schulen): Klassen kommen aus den Klassenplänen
+    @EngineActor
+    func testTeacherPlanGetsClassesFromClassPlans() async throws {
+        let server: MockServer
+        do { server = try MockServer(options: "teacherPlanWithoutClasses") } catch { throw XCTSkip("Demo-Server nicht verfügbar") }
+        let s = try await server.service("lehrer")
+        let day = try await server.schoolDay()
+        let tt = try await s.timetable(.init(type: "TEACHER", id: 2, start: day, end: Dates.addDays(day, 4)))
+        XCTAssertEqual(tt.source, "rest")
+        let lessons = tt.days.flatMap(\.lessons).filter { $0.type != "BREAK_SUPERVISION" }
+        XCTAssertGreaterThan(lessons.count, 10)
+        for l in lessons {
+            let truth = try await server.lessons(l.date).filter {
+                $0["start"].str == l.start && ($0["teacher"]["id"].int == 2 || $0["orgTeacher"]["id"].int == 2)
+            }
+            let expected = Set(truth.map { $0["klasse"]["name"].str })
+            XCTAssertEqual(Set(l.classes.filter { !$0.isRemoved }.map(\.short)), expected, "\(l.date) \(l.start)")
+        }
+    }
+}
