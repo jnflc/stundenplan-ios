@@ -112,7 +112,7 @@ Es ist kein Mac nötig. Bei jedem Push nach `main`, der `ios/` oder `mock/` betr
 Actions (`.github/workflows/ios.yml`) die Engine unter Linux und baut die App ohne Signatur. Das Ergebnis landet
 
 * als Artefakt **Stundenplan-ipa** am jeweiligen Workflow-Lauf und
-* als Vorab-Release **ios-latest** (Datei `Stundenplan.ipa`).
+* bei neuer Versionsnummer als Release **Stundenplan <Version>** (Datei `Stundenplan.ipa`).
 
 Für eine neue Version `MARKETING_VERSION` in `project.yml` erhöhen (z. B. auf `1.1`) und nach `main`
 pushen. Die CI legt dann das Release „Stundenplan 1.1“ (Tag `v1.1`) mit `Stundenplan.ipa` an.
@@ -138,8 +138,7 @@ gelegentlich, maßgeblich ist **https://docs.sidestore.io**.
    * Die VPN-App aus der Anleitung (z. B. LocalDevVPN) installieren. Über sie erneuert SideStore
      die Signaturen ohne PC.
 2. **IPA aufs iPhone holen:** In Safari bei GitHub anmelden, das Repo öffnen → Releases →
-   neueste Version (z. B. **Stundenplan 1.0**) → `Stundenplan.ipa` laden. Den aktuellen
-   Entwicklungsstand gibt es als Vorab-Release **ios-latest**.
+   neueste Version (z. B. **Stundenplan 1.0**) → `Stundenplan.ipa` laden.
 3. **Installieren:** In SideStore unter „My Apps“ auf **+** tippen und die geladene
    `Stundenplan.ipa` wählen. Alternativ in der Dateien-App „Teilen“ → SideStore.
 4. **Erster Start:** Schule suchen, anmelden. Danach Widgets hinzufügen (Home-Bildschirm lange

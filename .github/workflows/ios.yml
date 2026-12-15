@@ -1,5 +1,5 @@
 # Baut die iOS-App ohne Signatur. Die .ipa signiert SideStore/AltStore beim Installieren mit der
-# eigenen (kostenlosen) Apple-ID. Ergebnis: Artefakt "Stundenplan-ipa", Vorab-Release "ios-latest" und,
+# eigenen (kostenlosen) Apple-ID. Ergebnis: Artefakt "Stundenplan-ipa" und,
 # sobald MARKETING_VERSION in ios/project.yml neu ist, das Release zur Version (Tag "v1.0" usw.).
 name: iOS-App
 
@@ -109,18 +109,6 @@ jobs:
           name: Stundenplan-ipa
           path: Stundenplan.ipa
           retention-days: 30
-
-      - name: Vorab-Release „ios-latest“ aktualisieren
-        if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release delete ios-latest --yes --cleanup-tag || true
-          gh release create ios-latest Stundenplan.ipa \
-            --prerelease \
-            --target "${{ github.sha }}" \
-            --title "iOS-App (neuester Build)" \
-            --notes "Automatisch gebaut aus ${GITHUB_SHA::7}. Installation mit SideStore: siehe ios/README.md."
 
       - name: Release zur Version (falls neu)
         if: github.ref == 'refs/heads/main'
